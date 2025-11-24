@@ -1,0 +1,41 @@
+# Nama workflow harus jelas
+name: Team Project CI/CD Pipeline
+
+# Kontrol kapan workflow akan berjalan (WAJIB: push ke main branch)
+on:
+  push:
+    branches: [ "main" ]
+  # pull_request: # Baris ini bisa dihapus jika tidak wajib
+  #   branches: [ "main" ]
+
+# A workflow run is made up of one or more jobs
+jobs:
+  build_and_test:
+    # Tipe runner yang akan menjalankan job
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed
+    steps:
+      # 1. Checkout kode repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup environment (Node.js)
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18 # Ganti dengan versi Node.js proyek Anda
+
+      # 3. Install dependencies
+      - name: Install Dependencies
+        run: npm install
+
+      # 4. WAJIB: Menjalankan Linter (Cek Kualitas Kode)
+      - name: Run Linter (ESLint Check)
+        run: npm run lint
+        # Pastikan "npm run lint" terdefinisi di package.json Anda
+        
+      # 5. WAJIB: Menjalankan Unit Test
+      - name: Run Unit Tests (Jest)
+        run: npm test
+        # Pastikan "npm test" terdefinisi di package.json Anda
